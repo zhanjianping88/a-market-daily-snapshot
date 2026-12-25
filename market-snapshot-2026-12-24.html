@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A股每日市场快照 · 2026-12-24</title>
+  <style>
+    :root {
+      --bg: #f3efe7;
+      --paper: rgba(255,255,255,.72);
+      --text: #18222f;
+      --muted: #687483;
+      --line: rgba(24,34,47,.1);
+      --red: #d64b46;
+      --green: #1c8c63;
+      --gold: #b7822d;
+      --teal: #1d6f74;
+      --shadow: 0 24px 60px rgba(30, 41, 59, .12);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(214,75,70,.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(29,111,116,.15), transparent 30%),
+        linear-gradient(180deg, #f8f3ea 0%, #f2ede4 52%, #ece6dc 100%);
+    }
+    .shell { max-width: 1380px; margin: 0 auto; padding: 28px; }
+    .hero {
+      overflow: hidden; padding: 34px; border-radius: 30px; color: #f7f8fa;
+      background: linear-gradient(135deg, rgba(27,53,87,.96), rgba(19,78,94,.92));
+      box-shadow: var(--shadow);
+    }
+    .hero-top { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+    .eyebrow {
+      display: inline-flex; gap: 10px; align-items: center; padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 999px; font-size: 13px;
+      letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.82);
+    }
+    .nav-link {
+      display:inline-flex; align-items:center; padding:11px 14px; border-radius:14px;
+      color:#fff; text-decoration:none; font-size:14px; font-weight:700;
+      background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.12);
+    }
+    h1 { margin: 18px 0 10px; font-size: clamp(36px, 6vw, 68px); line-height: .98; letter-spacing: -.04em; }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr .95fr; gap: 26px; margin-top: 18px; align-items: end; }
+    .summary { font-size: 20px; line-height: 1.65; color: rgba(247,248,250,.92); }
+    .hero-side, .metric-strip, .grid, .stat-list, .dist, .heat-list, .news-list, .ladder-levels { display: grid; gap: 12px; }
+    .metric-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metric-chip, .hero-note, .card, .stat, .heat-item, .sector-box, .board-list, .news-item {
+      border: 1px solid rgba(255,255,255,.12); border-radius: 18px;
+    }
+    .metric-chip, .hero-note { padding: 16px 18px; background: rgba(255,255,255,.09); }
+    .metric-chip .label, .hero-note .label { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:8px; }
+    .metric-chip strong { font-size: 28px; }
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .card { background: var(--paper); border-color: rgba(255,255,255,.6); box-shadow: var(--shadow); padding: 24px; }
+    .card h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.03em; }
+    .card .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-12 { grid-column: span 12; }
+    .gauge-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
+    .gauge {
+      width: 210px; height: 210px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(closest-side, rgba(255,255,255,.92) 71%, transparent 72% 100%),
+                  conic-gradient(from 220deg, var(--teal) 0 calc(58.0 * 1%), rgba(24,34,47,.08) 0 100%);
+      margin: 0 auto;
+    }
+    .gauge-value { text-align: center; } .gauge-value strong { display:block; font-size:46px; line-height:1; letter-spacing:-.05em; } .gauge-value span { color: var(--muted); font-size:14px; }
+    .stat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { padding: 14px 16px; background: rgba(255,255,255,.58); border-color: var(--line); }
+    .stat .k { color: var(--muted); font-size: 13px; margin-bottom: 8px; } .stat .v { font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+    .bar-row { display:grid; grid-template-columns:70px 1fr 64px; gap:12px; align-items:center; font-size:14px; }
+    .track { height:12px; border-radius:999px; background:rgba(24,34,47,.08); overflow:hidden; }
+    .fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, #d17752, #d64b46); }
+    .fill.down { background:linear-gradient(90deg, #2f8f68, #1c8c63); }
+    .heat-item, .sector-box, .board-list, .news-item { padding: 16px 18px; background: rgba(255,255,255,.58); border-color: var(--line); }
+    .heat-head, .ladder-head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:8px; }
+    .heat-head strong { font-size:20px; } .pill { display:inline-flex; align-items:center; padding:6px 10px; border-radius:999px; font-size:12px; background:rgba(183,130,45,.12); color:var(--gold); font-weight:700; }
+    .tags { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .sector-columns { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .sector-box h3 { margin:0 0 12px; font-size:18px; }
+    .sector-row { display:grid; grid-template-columns:1fr 70px 80px; gap:10px; padding:10px 0; border-top:1px solid rgba(24,34,47,.08); font-size:14px; }
+    .sector-row:first-of-type { border-top:0; }
+    .pos { color: var(--red); font-weight:700; } .neg { color: var(--green); font-weight:700; }
+    .ladder-top { font-size:16px; color:var(--muted); } .ladder-top strong { color:var(--text); font-size:34px; letter-spacing:-.04em; margin-right:8px; }
+    .ladder-level { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start; }
+    .board { padding:14px 10px; border-radius:18px; background:linear-gradient(180deg, rgba(27,53,87,.95), rgba(43,90,121,.92)); color:#fff; text-align:center; }
+    .board strong { display:block; font-size:30px; line-height:1; } .board span { font-size:12px; color:rgba(255,255,255,.76); }
+    .table { width:100%; border-collapse:collapse; font-size:14px; }
+    .table th, .table td { text-align:left; padding:12px 10px; border-top:1px solid rgba(24,34,47,.08); }
+    .table th { color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; border-top:0; }
+    .news-meta { color:var(--muted); font-size:12px; margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; }
+    .foot { margin-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.7; text-align: center; }
+    @media (max-width: 1080px) {
+      .hero-grid, .gauge-wrap, .sector-columns { grid-template-columns: 1fr; }
+      .span-5, .span-6, .span-7 { grid-column: span 12; }
+      .metric-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">A股每日市场快照 · 最近交易日 2026-12-24</div>
+          <h1>赚钱效应 58.0%（强）<br>通用设备、汽车零部件、工程机械 方向资金集中</h1>
+        </div>
+        <a class="nav-link" href="./realtime.html">查看实时面板</a>
+      </div>
+      <div class="hero-grid">
+        <div class="summary">赚钱效应 58.0%（强），通用设备、汽车零部件、工程机械 方向资金集中，减速器、通用设备、工业互联网 等题材活跃，游资净买入 7亿，云天励飞领涨</div>
+        <div class="hero-side">
+          <div class="metric-strip">
+            <div class="metric-chip"><span class="label">涨停</span><strong>62</strong></div>
+            <div class="metric-chip"><span class="label">炸板</span><strong>23</strong></div>
+            <div class="metric-chip"><span class="label">跌停</span><strong>14</strong></div>
+          </div>
+          <div class="hero-note"><span class="label">更新</span>2026-12-24 22:13:18</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-5">
+        <h2>市场温度</h2>
+        <div class="sub">情绪强度、结构差值与晋级率</div>
+        <div class="gauge-wrap">
+          <div class="gauge">
+            <div class="gauge-value"><strong>58.0</strong><span>赚钱效应指数</span></div>
+          </div>
+          <div class="stat-list">
+            <div class="stat"><div class="k">情绪标签</div><div class="v">强</div></div>
+            <div class="stat"><div class="k">结构差值</div><div class="v">2.3</div></div>
+            <div class="stat"><div class="k">晋级率</div><div class="v">25%</div></div>
+            <div class="stat"><div class="k">情绪区间</div><div class="v">近7日中位区间</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-7">
+        <h2>涨跌分布</h2>
+        <div class="sub">5381 只个股的日内分布结构</div>
+        <div class="dist">
+          <div class="bar-row"><span>小涨</span><div class="track"><div class="fill" style="width:47.1%"></div></div><strong>2533</strong></div><div class="bar-row"><span>中涨</span><div class="track"><div class="fill" style="width:8%"></div></div><strong>430</strong></div><div class="bar-row"><span>大涨</span><div class="track"><div class="fill" style="width:3%"></div></div><strong>159</strong></div><div class="bar-row"><span>小跌</span><div class="track"><div class="fill down" style="width:38.7%"></div></div><strong>2082</strong></div><div class="bar-row"><span>中跌</span><div class="track"><div class="fill down" style="width:2.7%"></div></div><strong>144</strong></div><div class="bar-row"><span>大跌</span><div class="track"><div class="fill down" style="width:0.6%"></div></div><strong>33</strong></div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2>热门题材</h2>
+        <div class="sub">按涨停家数与资金净流入排序</div>
+        <div class="heat-list">
+          
+          <div class="heat-item">
+            <div class="heat-head"><strong>减速器</strong><span class="pill">13 家涨停 · 0.53 亿</span></div>
+            <div class="tags">龙头：斯菱智驱、双环传动 · 关联：通用设备、底盘与发动机系统、工业互联网</div>
+          </div>
+          <div class="heat-item">
+            <div class="heat-head"><strong>通用设备</strong><span class="pill">11 家涨停 · -1.16 亿</span></div>
+            <div class="tags">龙头：翔楼新材、恒工精密 · 关联：减速器、金属制品、小米概念</div>
+          </div>
+          <div class="heat-item">
+            <div class="heat-head"><strong>工业互联网</strong><span class="pill">10 家涨停 · 1.64 亿</span></div>
+            <div class="tags">龙头：东信和平、斯菱智驱 · 关联：F5G概念、智慧城市、新型工业化</div>
+          </div>
+          <div class="heat-item">
+            <div class="heat-head"><strong>特斯拉概念</strong><span class="pill">10 家涨停 · 1.61 亿</span></div>
+            <div class="tags">龙头：模塑科技、双环传动 · 关联：无人驾驶、小米概念、新型工业化</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2>行业强弱</h2>
+        <div class="sub">净流入强势与弱势板块</div>
+        <div class="sector-columns">
+          <div class="sector-box">
+            <h3>强势行业</h3>
+            <div class="sector-row"><strong>通用设备</strong><span class="pos">+26亿</span><span>翔楼新材</span></div>
+<div class="sector-row"><strong>汽车零部件</strong><span class="pos">+20亿</span><span>舜宇精工</span></div>
+<div class="sector-row"><strong>工程机械</strong><span class="pos">+6亿</span><span>恒立液压</span></div>
+<div class="sector-row"><strong>电机</strong><span class="pos">+6亿</span><span>三协电机</span></div>
+<div class="sector-row"><strong>医疗服务</strong><span class="pos">+4亿</span><span>南模生物</span></div>
+          </div>
+          <div class="sector-box">
+            <h3>弱势行业</h3>
+            <div class="sector-row"><strong>通信设备</strong><span class="neg">-18亿</span><span>东信和平</span></div>
+<div class="sector-row"><strong>小家电</strong><span class="neg">-15亿</span><span>德豪润达</span></div>
+<div class="sector-row"><strong>小金属</strong><span class="neg">-10亿</span><span>宜安科技</span></div>
+<div class="sector-row"><strong>光伏设备</strong><span class="neg">-8亿</span><span>高测股份</span></div>
+<div class="sector-row"><strong>电网设备</strong><span class="neg">-8亿</span><span>美硕科技</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-7">
+        <div class="ladder-head">
+          <div>
+            <h2>连板天梯</h2>
+            <div class="sub">最高连板 3 板，龙头为 广东鸿图</div>
+          </div>
+          <div class="ladder-top"><strong>62</strong> 涨停总数</div>
+        </div>
+        <div class="ladder-levels">
+          
+          <div class="ladder-level">
+            <div class="board"><strong>6</strong><span>0 只晋级</span></div>
+            <div class="board-list">粤宏远Ａ</div>
+          </div>
+          <div class="ladder-level">
+            <div class="board"><strong>3</strong><span>1 只晋级</span></div>
+            <div class="board-list">广东鸿图</div>
+          </div>
+          <div class="ladder-level">
+            <div class="board"><strong>2</strong><span>7 只晋级</span></div>
+            <div class="board-list">恒宝股份 / 德豪润达 / 东方海洋 / 东信和平 / 嘉美包装 / 合富中国 / 爱丽家居</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-5">
+        <h2>游资龙虎榜</h2>
+        <div class="sub">龙虎榜总净买入 7.42 亿</div>
+        <table class="table">
+          <thead><tr><th>个股</th><th>净买入</th><th>占比</th></tr></thead>
+          <tbody>
+            <tr><td>云天励飞</td><td class="pos">1.63亿</td><td>43.3%</td></tr><tr><td>模塑科技</td><td class="pos">1.62亿</td><td>34.5%</td></tr><tr><td>粤宏远A</td><td class="pos">1.54亿</td><td>31.8%</td></tr><tr><td>东信和平</td><td class="pos">1.45亿</td><td>32.1%</td></tr><tr><td>恒宝股份</td><td class="pos">1.18亿</td><td>69.3%</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card span-12">
+        <h2>焦点新闻</h2>
+        <div class="sub">市场交易叙事与盘后线索</div>
+        <div class="news-list">
+          
+          <div class="news-item">
+            <div class="news-meta">2026-12-24 · 21: · 焦点</div>
+            【财联社12月24日晚间新闻精选】
+1、央行与证监会就资本市场流动性保障及稳市机制进行深入讨论。
+2、央行：12月25日开展2000亿元MLF操作，期限为1年期…
+          </div>
+
+          <div class="news-item">
+            <div class="news-meta">2026-12-24 · 21: · 市场</div>
+            WTI原油日内跌1%，现报80.47美元/桶。
+          </div>
+
+          <div class="news-item">
+            <div class="news-meta">2026-12-24 · 21: · 市场</div>
+            洲际交易所英国1月天然气期货结算价为156.99便士/撒姆。
+          </div>
+
+          <div class="news-item">
+            <div class="news-meta">2026-12-24 · 21: · 市场</div>
+            比特币上涨3.5%，加密货币相关股票盘前走高。ProShares比特币策略ETF上涨3.1%，iShares比特币信托上涨3.1%。Coinbase Globa…
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="foot">
+      数据日期：2026-12-24（最近交易日） · 更新时间：2026-12-24 22:13:18
+    </div>
+  </div>
+</body>
+</html>
