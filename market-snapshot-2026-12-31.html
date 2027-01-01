@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A股每日市场快照 · 2026-12-31</title>
+  <style>
+    :root {
+      --bg: #f3efe7;
+      --paper: rgba(255,255,255,.72);
+      --text: #18222f;
+      --muted: #687483;
+      --line: rgba(24,34,47,.1);
+      --red: #d64b46;
+      --green: #1c8c63;
+      --gold: #b7822d;
+      --teal: #1d6f74;
+      --shadow: 0 24px 60px rgba(30, 41, 59, .12);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(214,75,70,.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(29,111,116,.15), transparent 30%),
+        linear-gradient(180deg, #f8f3ea 0%, #f2ede4 52%, #ece6dc 100%);
+    }
+    .shell { max-width: 1380px; margin: 0 auto; padding: 28px; }
+    .hero {
+      overflow: hidden; padding: 34px; border-radius: 30px; color: #f7f8fa;
+      background: linear-gradient(135deg, rgba(27,53,87,.96), rgba(19,78,94,.92));
+      box-shadow: var(--shadow);
+    }
+    .hero-top { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+    .eyebrow {
+      display: inline-flex; gap: 10px; align-items: center; padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 999px; font-size: 13px;
+      letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.82);
+    }
+    .nav-link {
+      display:inline-flex; align-items:center; padding:11px 14px; border-radius:14px;
+      color:#fff; text-decoration:none; font-size:14px; font-weight:700;
+      background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.12);
+    }
+    h1 { margin: 18px 0 10px; font-size: clamp(36px, 6vw, 68px); line-height: .98; letter-spacing: -.04em; }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr .95fr; gap: 26px; margin-top: 18px; align-items: end; }
+    .summary { font-size: 20px; line-height: 1.65; color: rgba(247,248,250,.92); }
+    .hero-side, .metric-strip, .grid, .stat-list, .dist, .heat-list, .news-list, .ladder-levels { display: grid; gap: 12px; }
+    .metric-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metric-chip, .hero-note, .card, .stat, .heat-item, .sector-box, .board-list, .news-item {
+      border: 1px solid rgba(255,255,255,.12); border-radius: 18px;
+    }
+    .metric-chip, .hero-note { padding: 16px 18px; background: rgba(255,255,255,.09); }
+    .metric-chip .label, .hero-note .label { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:8px; }
+    .metric-chip strong { font-size: 28px; }
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .card { background: var(--paper); border-color: rgba(255,255,255,.6); box-shadow: var(--shadow); padding: 24px; }
+    .card h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.03em; }
+    .card .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-12 { grid-column: span 12; }
+    .gauge-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
+    .gauge {
+      width: 210px; height: 210px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(closest-side, rgba(255,255,255,.92) 71%, transparent 72% 100%),
+                  conic-gradient(from 220deg, var(--teal) 0 calc(88.0 * 1%), rgba(24,34,47,.08) 0 100%);
+      margin: 0 auto;
+    }
+    .gauge-value { text-align: center; } .gauge-value strong { display:block; font-size:46px; line-height:1; letter-spacing:-.05em; } .gauge-value span { color: var(--muted); font-size:14px; }
+    .stat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { padding: 14px 16px; background: rgba(255,255,255,.58); border-color: var(--line); }
+    .stat .k { color: var(--muted); font-size: 13px; margin-bottom: 8px; } .stat .v { font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+    .bar-row { display:grid; grid-template-columns:70px 1fr 64px; gap:12px; align-items:center; font-size:14px; }
+    .track { height:12px; border-radius:999px; background:rgba(24,34,47,.08); overflow:hidden; }
+    .fill { height:100%; border-radius:inherit; background:linear-gradient(90deg, #d17752, #d64b46); }
+    .fill.down { background:linear-gradient(90deg, #2f8f68, #1c8c63); }
+    .heat-item, .sector-box, .board-list, .news-item { padding: 16px 18px; background: rgba(255,255,255,.58); border-color: var(--line); }
+    .heat-head, .ladder-head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:8px; }
+    .heat-head strong { font-size:20px; } .pill { display:inline-flex; align-items:center; padding:6px 10px; border-radius:999px; font-size:12px; background:rgba(183,130,45,.12); color:var(--gold); font-weight:700; }
+    .tags { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .sector-columns { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .sector-box h3 { margin:0 0 12px; font-size:18px; }
+    .sector-row { display:grid; grid-template-columns:1fr 70px 80px; gap:10px; padding:10px 0; border-top:1px solid rgba(24,34,47,.08); font-size:14px; }
+    .sector-row:first-of-type { border-top:0; }
+    .pos { color: var(--red); font-weight:700; } .neg { color: var(--green); font-weight:700; }
+    .ladder-top { font-size:16px; color:var(--muted); } .ladder-top strong { color:var(--text); font-size:34px; letter-spacing:-.04em; margin-right:8px; }
+    .ladder-level { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start; }
+    .board { padding:14px 10px; border-radius:18px; background:linear-gradient(180deg, rgba(27,53,87,.95), rgba(43,90,121,.92)); color:#fff; text-align:center; }
+    .board strong { display:block; font-size:30px; line-height:1; } .board span { font-size:12px; color:rgba(255,255,255,.76); }
+    .table { width:100%; border-collapse:collapse; font-size:14px; }
+    .table th, .table td { text-align:left; padding:12px 10px; border-top:1px solid rgba(24,34,47,.08); }
+    .table th { color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; border-top:0; }
+    .news-meta { color:var(--muted); font-size:12px; margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; }
+    .foot { margin-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.7; text-align: center; }
+    @media (max-width: 1080px) {
+      .hero-grid, .gauge-wrap, .sector-columns { grid-template-columns: 1fr; }
+      .span-5, .span-6, .span-7 { grid-column: span 12; }
+      .metric-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">A股每日市场快照 · 最近交易日 2026-12-31</div>
+          <h1>赚钱效应 88.0%（强）<br>软件开发、计算机设备、医疗服务 方向资金集中</h1>
+        </div>
+        <a class="nav-link" href="./realtime.html">查看实时面板</a>
+      </div>
+      <div class="hero-grid">
+        <div class="summary">赚钱效应 88.0%（强），软件开发、计算机设备、医疗服务 方向资金集中，信创、计算机、数据安全 等题材活跃，游资净买入 20亿，紫光股份领涨</div>
+        <div class="hero-side">
+          <div class="metric-strip">
+            <div class="metric-chip"><span class="label">涨停</span><strong>77</strong></div>
+            <div class="metric-chip"><span class="label">炸板</span><strong>18</strong></div>
+            <div class="metric-chip"><span class="label">跌停</span><strong>16</strong></div>
+          </div>
+          <div class="hero-note"><span class="label">更新</span>2027-01-01 15:13:51</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-5">
+        <h2>市场温度</h2>
+        <div class="sub">情绪强度、结构差值与晋级率</div>
+        <div class="gauge-wrap">
+          <div class="gauge">
+            <div class="gauge-value"><strong>88.0</strong><span>赚钱效应指数</span></div>
+          </div>
+          <div class="stat-list">
+            <div class="stat"><div class="k">情绪标签</div><div class="v">强</div></div>
+            <div class="stat"><div class="k">结构差值</div><div class="v">3.8</div></div>
+            <div class="stat"><div class="k">晋级率</div><div class="v">17%</div></div>
+            <div class="stat"><div class="k">情绪区间</div><div class="v">近7日高位区间</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-7">
+        <h2>涨跌分布</h2>
+        <div class="sub">5389 只个股的日内分布结构</div>
+        <div class="dist">
+          <div class="bar-row"><span>小涨</span><div class="track"><div class="fill" style="width:65.1%"></div></div><strong>3509</strong></div><div class="bar-row"><span>中涨</span><div class="track"><div class="fill" style="width:18.5%"></div></div><strong>998</strong></div><div class="bar-row"><span>大涨</span><div class="track"><div class="fill" style="width:4.4%"></div></div><strong>237</strong></div><div class="bar-row"><span>小跌</span><div class="track"><div class="fill down" style="width:10.3%"></div></div><strong>555</strong></div><div class="bar-row"><span>中跌</span><div class="track"><div class="fill down" style="width:1.1%"></div></div><strong>58</strong></div><div class="bar-row"><span>大跌</span><div class="track"><div class="fill down" style="width:0.6%"></div></div><strong>32</strong></div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2>热门题材</h2>
+        <div class="sub">按涨停家数与资金净流入排序</div>
+        <div class="heat-list">
+          
+          <div class="heat-item">
+            <div class="heat-head"><strong>信创</strong><span class="pill">33 家涨停 · 6.8 亿</span></div>
+            <div class="tags">龙头：常山北明、网宿科技 · 关联：计算机、智慧城市、F5G概念</div>
+          </div>
+          <div class="heat-item">
+            <div class="heat-head"><strong>计算机</strong><span class="pill">34 家涨停 · 17.24 亿</span></div>
+            <div class="tags">龙头：紫光股份、常山北明 · 关联：信创、云计算、智慧城市</div>
+          </div>
+          <div class="heat-item">
+            <div class="heat-head"><strong>数据安全</strong><span class="pill">27 家涨停 · 17.65 亿</span></div>
+            <div class="tags">龙头：紫光股份、常山北明 · 关联：信创、信息安全、计算机</div>
+          </div>
+          <div class="heat-item">
+            <div class="heat-head"><strong>AI智能体</strong><span class="pill">26 家涨停 · 15.34 亿</span></div>
+            <div class="tags">龙头：紫光股份、网宿科技 · 关联：信创、云计算、数据要素</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2>行业强弱</h2>
+        <div class="sub">净流入强势与弱势板块</div>
+        <div class="sector-columns">
+          <div class="sector-box">
+            <h3>强势行业</h3>
+            <div class="sector-row"><strong>软件开发</strong><span class="pos">+72亿</span><span>众诚科技</span></div>
+<div class="sector-row"><strong>计算机设备</strong><span class="pos">+29亿</span><span>同有科技</span></div>
+<div class="sector-row"><strong>医疗服务</strong><span class="pos">+14亿</span><span>药康生物</span></div>
+<div class="sector-row"><strong>小金属</strong><span class="pos">+6亿</span><span>盛龙股份</span></div>
+<div class="sector-row"><strong>保险</strong><span class="pos">+5亿</span><span>中国平安</span></div>
+          </div>
+          <div class="sector-box">
+            <h3>弱势行业</h3>
+            <div class="sector-row"><strong>食品加工制造</strong><span class="neg">-1亿</span><span>好想你</span></div>
+<div class="sector-row"><strong>小家电</strong><span class="neg">-1亿</span><span>倍轻松</span></div>
+<div class="sector-row"><strong>医药商业</strong><span class="neg">-0亿</span><span>润达医疗</span></div>
+<div class="sector-row"><strong>橡胶制品</strong><span class="neg">-0亿</span><span>中裕科技</span></div>
+<div class="sector-row"><strong>造纸</strong><span class="neg">-0亿</span><span>民士达</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-7">
+        <div class="ladder-head">
+          <div>
+            <h2>连板天梯</h2>
+            <div class="sub">最高连板 3 板，龙头为 中新赛克</div>
+          </div>
+          <div class="ladder-top"><strong>77</strong> 涨停总数</div>
+        </div>
+        <div class="ladder-levels">
+          
+          <div class="ladder-level">
+            <div class="board"><strong>4</strong><span>0 只晋级</span></div>
+            <div class="board-list">天地源</div>
+          </div>
+          <div class="ladder-level">
+            <div class="board"><strong>3</strong><span>3 只晋级</span></div>
+            <div class="board-list">中新赛克 / 吉大正元 / 天普股份</div>
+          </div>
+          <div class="ladder-level">
+            <div class="board"><strong>2</strong><span>4 只晋级</span></div>
+            <div class="board-list">盛龙股份 / 勘设股份 / 电科数字 / 中铝国际</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-5">
+        <h2>游资龙虎榜</h2>
+        <div class="sub">龙虎榜总净买入 19.52 亿</div>
+        <table class="table">
+          <thead><tr><th>个股</th><th>净买入</th><th>占比</th></tr></thead>
+          <tbody>
+            <tr><td>紫光股份</td><td class="pos">10.29亿</td><td>26.1%</td></tr><tr><td>洛阳钼业</td><td class="pos">2.95亿</td><td>12.7%</td></tr><tr><td>常山北明</td><td class="pos">2.34亿</td><td>25.6%</td></tr><tr><td>网宿科技</td><td class="pos">2.3亿</td><td>14.6%</td></tr><tr><td>同有科技</td><td class="pos">1.64亿</td><td>36.8%</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card span-12">
+        <h2>焦点新闻</h2>
+        <div class="sub">市场交易叙事与盘后线索</div>
+        <div class="news-list">
+          
+          <div class="news-item">
+            <div class="news-meta">2027-01-01 · 14: · 市场</div>
+            【AI威胁加剧，顶尖网络安全负责人薪酬暴涨50%】随着企业亟需能够抵御人工智能相关网络安全威胁的高管，过去三年，顶尖首席信息安全官（CISO）的薪酬最高上涨了 …
+          </div>
+
+          <div class="news-item">
+            <div class="news-meta">2027-01-01 · 14: · 市场</div>
+            【虹软科技：具身智能机器人领域，核心视觉算法引擎已量产交付头部机器人客户】公司回答表示，AI眼镜方面，公司已和多家厂商开展合作，部分项目已实现量产出货并逐步确认…
+          </div>
+
+          <div class="news-item">
+            <div class="news-meta">2027-01-01 · 14: · 市场</div>
+            【2026年度冠军基金业绩接近翻倍】2026年A股行情正式收官，基金业绩年度榜单也随之出炉。这一年，A股先扬后挫：二季度科技主线极致单边上扬，下半年整体承压。全…
+          </div>
+
+          <div class="news-item">
+            <div class="news-meta">2027-01-01 · 13: · 市场</div>
+            【金饰克价结束连跌 周生生单日上涨18元】国内品牌金饰克价今日集体上调，此前已连跌4天。周生生金饰克价报1076元，单日上涨18元；老凤祥足金饰品克价报1075…
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="foot">
+      数据日期：2026-12-31（最近交易日） · 更新时间：2027-01-01 15:13:51
+    </div>
+  </div>
+</body>
+</html>
